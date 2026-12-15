@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪖</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>NNN HQ — Operation Autumn Fortitude | No Nut November Defense Command</title>
+    <meta name="description" content="Official Memorial & Defense Command for Operation Autumn Fortitude. Real-time community endurance challenge." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      /* Ensure page is never blank white under any condition */
+      html, body {
+        background-color: #0e120f !important;
+        color: #e2e8e0 !important;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body class="bg-bg-darkest text-[#e2e8e0] font-sans antialiased min-h-screen selection:bg-gold-accent selection:text-black" style="background-color: #0e120f; color: #e2e8e0;">
+    <div id="root">
+      <!-- Fallback HUD if opened as a raw file:// before Vite compiles -->
+      <script>
+        if (window.location.protocol === 'file:') {
+          document.write(`
+            <div style="font-family: 'Share Tech Mono', monospace, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; background-color: #0e120f; color: #e2e8e0; box-sizing: border-box;">
+              <div style="max-width: 580px; width: 100%; background: #1c231a; border: 2px solid #d4af37; border-radius: 10px; padding: 28px; box-shadow: 0 12px 40px rgba(0,0,0,0.85); text-align: center;">
+                <div style="font-size: 42px; margin-bottom: 12px;">🪖 🛡️</div>
+                <h2 style="font-family: 'Black Ops One', Impact, sans-serif; font-size: 22px; color: #ffcc00; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 12px;">
+                  Defense Command Deployment Notice
+                </h2>
+                <p style="font-size: 13px; color: #95a391; line-height: 1.6; margin-bottom: 24px;">
+                  You opened the uncompiled source file directly via <code style="background: #0d120e; padding: 2px 6px; border-radius: 4px; color: #fca5a5;">file://</code>. Modern browser security requires modular TypeScript apps to run through the dev server or the bundled build.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+                  <a href="http://localhost:3000" style="display: block; padding: 14px 20px; background: linear-gradient(180deg, #ffd700, #b8860b); color: #000; font-weight: bold; font-size: 14px; text-transform: uppercase; text-decoration: none; border-radius: 6px; box-shadow: 0 4px 15px rgba(212,175,55,0.4);">
+                    👉 Open Running App at http://localhost:3000
+                  </a>
+                  <a href="./dist/index.html" style="display: block; padding: 12px 20px; background: #263124; color: #86efac; border: 1px solid #53624e; font-weight: bold; font-size: 13px; text-transform: uppercase; text-decoration: none; border-radius: 6px;">
+                    📂 Open Offline Single-File Bundle (dist/index.html)
+                  </a>
+                </div>
+
+                <div style="font-size: 11px; color: #647360; border-top: 1px dashed #3b4737; padding-top: 14px;">
+                  Command Terminal: <code>cmd /c "npm run dev"</code> for live editing
+                </div>
+              </div>
+            </div>
+          `);
+        }
+      </script>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NNN HQ — Operation Autumn Fortitude | No Nut November Memorial & Defense Command</title>
+  <meta name="description" content="Official Memorial & Defense Command for Operation Autumn Fortitude. Enlist, report casualties, pay respects, and track survival medals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       MILITARY DEFENSE COMMAND — DESIGN SYSTEM & TOKENS
+       ========================================================================== */
+    :root {
+      --bg-darkest: #0e120f;
+      --bg-dark: #151a14;
+      --bg-card: #1c231a;
+      --bg-card-hover: #232c21;
+      --bg-surface: #263124;
+      --border-military: #3b4737;
+      --border-metal: #53624e;
+      --olive-primary: #556b2f;
+      --olive-light: #708a3e;
+      --olive-glow: rgba(112, 138, 62, 0.4);
+      --gold-accent: #d4af37;
+      --gold-bright: #ffcc00;
+      --gold-muted: #b8972e;
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      --hazard-yellow: #f59e0b;
+      --hazard-red: #dc2626;
+      --hazard-red-glow: rgba(220, 38, 38, 0.4);
+      --text-main: #e2e8e0;
+      --text-muted: #95a391;
+      --text-dim: #647360;
+      --font-stencil: 'Black Ops One', 'Impact', sans-serif;
+      --font-tech: 'Share Tech Mono', monospace;
+      --font-heading: 'Chakra Petch', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-metal: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --shadow-gold: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-darkest);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(85, 107, 47, 0.18) 0%, transparent 60%),
+        linear-gradient(rgba(14, 18, 15, 0.94), rgba(14, 18, 15, 0.98)),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.2) 2px, rgba(0, 0, 0, 0.2) 4px);
+      background-attachment: fixed;
+    }
+
+    /* Scanline & Stencil Subtle Texture */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+      z-index: 999;
+    }
+
+    a {
+      color: var(--gold-accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: var(--gold-bright);
+    }
+
+    button {
+      font-family: var(--font-heading);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ==========================================================================
+       COMMAND HEADER & NAVIGATION
+       ========================================================================== */
+    .command-header {
+      background: rgba(17, 22, 16, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border-military);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .insignia-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--gold-accent), #735914);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-darkest);
+      font-family: var(--font-stencil);
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: 1px solid var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-stencil);
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      display: block;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-audio-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-metal);
+      color: var(--text-muted);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+    .btn-audio-toggle:hover {
+      border-color: var(--gold-accent);
+      color: var(--text-main);
+    }
+    .btn-audio-toggle.active {
+      color: var(--gold-bright);
+      border-color: var(--gold-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* Mobile bar at bottom */
+      }
+    }
+
+    .nav-link-btn {
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+    .nav-link-btn:hover {
+      color: var(--gold-bright);
+      background: var(--bg-surface);
+    }
+
+    /* Simulation Bar for Testing Days */
+    .sim-bar {
+      background: #111812;
+      border-bottom: 1px dashed var(--border-military);
+      padding: 0.4rem 1rem;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-pills {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-military);
+      color: var(--text-muted);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .sim-pill:hover, .sim-pill.active {
+      background: var(--olive-primary);
+      color: #fff;
+      border-color: var(--gold-accent);
+      font-weight: bold;
+    }
+    .sim-pill.medal-pill {
+      border-color: var(--gold-accent);
+      color: var(--gold-bright);
+    }
+
+    /* ==========================================================================
+       HERO BANNER
+       ========================================================================== */
+    .hero-section {
+      padding: 2.5rem 0 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(85, 107, 47, 0.25);
+      border: 1px solid var(--border-metal);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 15px rgba(85, 107, 47, 0.2);
+    }
+
+    .hero-title {
+      font-family: var(--font-stencil);
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      line-height: 1.05;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.2);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title .highlight {
+      color: var(--gold-bright);
+      display: inline-block;
+      position: relative;
+    }
+
+    .hero-motto {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 700;
+      color: var(--gold-accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 1.75rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn-military {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      min-height: 48px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffd700 0%, #b8860b 100%);
+      color: #111;
+      border: 1px solid #ffe066;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+      background: linear-gradient(180deg, #ffe066 0%, #c9930c 100%);
+    }
+
+    .btn-danger-casualty {
+      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+      color: #fff;
+      border: 1px solid #ef4444;
+      box-shadow: 0 4px 15px rgba(185, 28, 28, 0.4);
+    }
+    .btn-danger-casualty:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+    }
+
+    .btn-olive {
+      background: linear-gradient(180deg, #445626 0%, #2f3c1a 100%);
+      color: #e2e8e0;
+      border: 1px solid #5a7332;
+    }
+    .btn-olive:hover {
+      background: linear-gradient(180deg, #536930 0%, #3a4b21 100%);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       SITREP: LIVE COUNTERS & DAY PROGRESS
+       ========================================================================== */
+    .sitrep-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border-military);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-metal);
+      position: relative;
+    }
+
+    .sitrep-panel::before {
+      content: "TACTICAL SITREP // CLASSIFIED";
+      position: absolute;
+      top: -11px;
+      left: 1.5rem;
+      background: var(--border-military);
+      color: var(--gold-bright);
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      letter-spacing: 1px;
+      border-radius: 2px;
+    }
+
+    .progress-box {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-title {
+      font-family: var(--font-stencil);
+      font-size: 1.3rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-percent {
+      font-family: var(--font-tech);
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      font-weight: bold;
+    }
+
+    .bar-container {
+      height: 22px;
+      background: #0f140f;
+      border: 1px solid var(--border-metal);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3d5022 0%, #688536 50%, var(--gold-accent) 100%);
+      width: 16.7%; /* Dynamic */
+      transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+    }
+
+    .bar-fill::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.1) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .counters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .counter-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-military);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .counter-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--border-metal);
+    }
+
+    .counter-card.enlisted::after { background: var(--olive-light); }
+    .counter-card.standing::after { background: var(--gold-accent); }
+    .counter-card.casualties::after { background: var(--hazard-red); }
+    .counter-card.rate::after { background: #38bdf8; }
+
+    .counter-label {
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .counter-value {
+      font-family: var(--font-stencil);
+      font-size: 1.8rem;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    .counter-card.standing .counter-value { color: var(--gold-bright); }
+    .counter-card.casualties .counter-value { color: #f87171; }
+
+    .counter-sub {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      font-family: var(--font-tech);
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       ENLISTMENT STATION & ACTIVE DOG TAG
+       ========================================================================== */
+    .section-wrap {
+      margin-bottom: 3rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border-military);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-stencil);
+      font-size: 1.6rem;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-badge {
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-metal);
+      color: var(--text-muted);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .enlist-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .enlist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .enlist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-military);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-metal);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-metal);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.75rem 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1rem;
+      padding-right: 2.5rem;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-wrap input[type="checkbox"] {
+      margin-top: 0.2rem;
+      accent-color: var(--gold-accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Stamped Dog Tag Component */
+    .dog-tag-preview {
+      background: radial-gradient(circle at 30% 30%, #3a4237, #1f251e 80%);
+      border: 2px solid #63755e;
+      border-radius: 18px;
+      padding: 1.5rem;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.2), inset 0 -3px 5px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+      transform: perspective(600px) rotateY(-2deg);
+      transition: transform 0.3s;
+    }
+    .dog-tag-preview:hover {
+      transform: perspective(600px) rotateY(0deg) scale(1.01);
+    }
+
+    .dog-tag-hole {
+      position: absolute;
+      top: 15px;
+      left: 18px;
+      width: 18px;
+      height: 18px;
+      background: var(--bg-darkest);
+      border: 2px solid #556251;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .dog-tag-rivets {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .rivet {
+      width: 6px;
+      height: 6px;
+      background: #8b9986;
+      border-radius: 50%;
+      box-shadow: inset 1px 1px 1px #fff, 1px 1px 2px #000;
+    }
+
+    .dog-tag-header {
+      margin-left: 2rem;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: #9eb198;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .dog-tag-body {
+      margin: 1.25rem 0;
+    }
+
+    .dog-tag-serial {
+      font-family: var(--font-tech);
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .dog-tag-name {
+      font-family: var(--font-stencil);
+      font-size: 1.6rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 0.25rem 0;
+      text-shadow: 1px 1px 0 #151a14, -1px -1px 0 #3a4237;
+    }
+
+    .dog-tag-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(85, 107, 47, 0.5);
+      color: #bbf7d0;
+      border: 1px solid #4ade80;
+    }
+
+    .dog-tag-status.fallen {
+      background: rgba(185, 28, 28, 0.5);
+      color: #fca5a5;
+      border-color: #ef4444;
+    }
+
+    .dog-tag-footer {
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      padding-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Active Enlisted Soldier Controls */
+    .active-soldier-card {
+      background: var(--bg-card);
+      border: 2px solid var(--gold-muted);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+
+    /* ==========================================================================
+       WALL OF CASUALTIES (MEMORIAL PLAQUES & SALUTE 'F')
+       ========================================================================== */
+    .casualties-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-military);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-family: var(--font-heading);
+      cursor: pointer;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--bg-surface);
+      border-color: var(--gold-accent);
+      color: var(--gold-bright);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      min-width: 200px;
+    }
+
+    .search-input-wrap input {
+      padding-left: 2rem;
+      font-size: 0.85rem;
+      height: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+    }
+
+    .plaques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 480px) {
+      .plaques-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Comedic Memorial Plaque Card */
+    .memorial-plaque {
+      background: linear-gradient(145deg, #1d231b, #141a12);
+      border: 1px solid var(--border-military);
+      border-left: 4px solid var(--hazard-red);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      position: relative;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .memorial-plaque:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-metal);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .memorial-plaque.newly-fallen {
+      animation: dropFlag 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      border: 2px solid var(--hazard-yellow);
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+    }
+
+    @keyframes dropFlag {
+      0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.95);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(10px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .plaque-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.6rem;
+    }
+
+    .plaque-soldier {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plaque-soldier-name {
+      font-family: var(--font-stencil);
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .plaque-serial {
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .plaque-day-badge {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #7f1d1d;
+      color: #fca5a5;
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .plaque-reason-tag {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.6rem;
+    }
+
+    .plaque-incident-quote {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--border-metal);
+    }
+
+    .plaque-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .plaque-time {
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .btn-salute {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-metal);
+      color: var(--text-main);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      position: relative;
+      overflow: visible;
+    }
+    .btn-salute:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold-accent);
+      color: var(--gold-bright);
+    }
+    .btn-salute:active {
+      transform: scale(0.95);
+    }
+    .btn-salute.saluted {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .salute-pop {
+      position: absolute;
+      top: -20px;
+      right: 10px;
+      color: var(--gold-bright);
+      font-weight: bold;
+      pointer-events: none;
+      animation: floatUp 0.8s ease-out forwards;
+      font-size: 1rem;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-25px) scale(1.4); }
+    }
+
+    /* ==========================================================================
+       HALL OF HONOR (SURVIVOR MEDALS & CEREMONY)
+       ========================================================================== */
+    .hall-banner {
+      background: linear-gradient(135deg, rgba(85, 107, 47, 0.3), rgba(20, 26, 18, 0.95));
+      border: 2px solid var(--border-metal);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-metal);
+      position: relative;
+    }
+
+    .hall-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hall-subtext {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 600px;
+    }
+
+    .medals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .medals-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .medals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .medal-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-military);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .medal-card.locked {
+      opacity: 0.55;
+      filter: grayscale(0.8);
+      border-style: dashed;
+    }
+
+    .medal-card.unlocked {
+      opacity: 1;
+      filter: none;
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 20px var(--gold-glow);
+      background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.15), var(--bg-card) 70%);
+    }
+
+    .medal-icon-wrap {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 0.75rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: var(--bg-dark);
+      border: 2px solid var(--border-metal);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.6);
+      transition: transform 0.3s;
+    }
+    .medal-card.unlocked .medal-icon-wrap {
+      transform: scale(1.08);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 15px var(--gold-glow), inset 0 2px 4px rgba(255,255,255,0.4);
+    }
+
+    .medal-day-badge {
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      color: var(--gold-accent);
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      letter-spacing: 1px;
+    }
+
+    .medal-title {
+      font-family: var(--font-stencil);
+      font-size: 1.1rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+
+    .medal-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .medal-status-pill {
+      margin-top: 0.75rem;
+      display: inline-block;
+      font-family: var(--font-tech);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+
+    .medal-status-pill.unlocked-pill {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid #22c55e;
+    }
+
+    .medal-status-pill.locked-pill {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-dim);
+      border: 1px solid var(--border-military);
+    }
+
+    /* Survival Confirmation Box */
+    .survival-confirm-box {
+      margin-top: 1.5rem;
+      background: var(--bg-dark);
+      border: 2px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    /* ==========================================================================
+       TACTICAL LEADERBOARDS & CASUALTY REASONS CHART
+       ========================================================================== */
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .intel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .intel-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-military);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-metal);
+    }
+
+    .intel-panel-title {
+      font-family: var(--font-stencil);
+      font-size: 1.25rem;
+      color: var(--gold-accent);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-military);
+      padding-bottom: 0.6rem;
+    }
+
+    /* Streaks List */
+    .streaks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .streak-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-military);
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+    .streak-item:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-metal);
+    }
+
+    .streak-rank {
+      width: 24px;
+      font-family: var(--font-stencil);
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+    }
+
+    .streak-info {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      margin: 0 0.75rem;
+    }
+
+    .streak-name {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .streak-meta {
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .streak-days {
+      font-family: var(--font-tech);
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Simple & Clean Bar Chart */
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .chart-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .chart-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-family: var(--font-heading);
+    }
+
+    .chart-reason-name {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .chart-reason-count {
+      color: var(--gold-accent);
+      font-family: var(--font-tech);
+    }
+
+    .chart-bar-track {
+      height: 12px;
+      background: #0f140f;
+      border: 1px solid var(--border-military);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chart-bar-value {
+      height: 100%;
+      background: linear-gradient(90deg, #b91c1c 0%, #f59e0b 100%);
+      border-radius: 2px;
+      transition: width 0.8s ease-in-out;
+    }
+
+    /* ==========================================================================
+       HONOR SYSTEM & RESET / RE-ENLIST
+       ========================================================================== */
+    .honor-box {
+      background: #141a13;
+      border: 1px dashed var(--border-metal);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .honor-title {
+      font-family: var(--font-stencil);
+      font-size: 1.15rem;
+      color: var(--gold-accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .honor-text {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      max-width: 700px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.5;
+    }
+
+    .honor-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-danger {
+      background: transparent;
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .btn-outline-danger:hover {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       MODALS: CASUALTY REPORT & SURVIVAL CERTIFICATE
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-metal);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      background: #151a14;
+      border-bottom: 2px solid var(--border-military);
+      padding: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-family: var(--font-stencil);
+      font-size: 1.25rem;
+      color: var(--hazard-red);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-title.honor {
+      color: var(--gold-bright);
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      line-height: 1;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+    .modal-close-btn:hover {
+      color: #fff;
+      background: var(--bg-surface);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .char-count {
+      text-align: right;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+    }
+
+    /* Falling Flag Overlay Animation */
+    .flag-animation-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .flag-animation-overlay.show {
+      opacity: 1;
+    }
+
+    .falling-flag-banner {
+      background: rgba(185, 28, 28, 0.95);
+      border: 3px solid #ffcc00;
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(220, 38, 38, 0.6);
+      transform: translateY(-80px) rotate(-3deg);
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .flag-animation-overlay.show .falling-flag-banner {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    .falling-flag-title {
+      font-family: var(--font-stencil);
+      font-size: 1.8rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .falling-flag-subtitle {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1500;
+    }
+
+    /* ==========================================================================
+       MOBILE BOTTOM FLOATING ACTION DOCK
+       ========================================================================== */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; width: 100%;
+      background: rgba(14, 18, 15, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid var(--border-military);
+      padding: 0.6rem 1rem;
+      z-index: 90;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-dock {
+        display: flex;
+        justify-content: space-around;
+        gap: 0.5rem;
+      }
+      body {
+        padding-bottom: 70px;
+      }
+    }
+
+    .dock-btn {
+      flex: 1;
+      padding: 0.6rem 0.5rem;
+      font-size: 0.8rem;
+      font-family: var(--font-heading);
+      font-weight: bold;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 2px solid var(--border-military);
+      background: #090c0a;
+      padding: 2.5rem 0 3rem;
+      margin-top: 4rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .footer-disclaimer {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-sub {
+      color: var(--text-dim);
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+
+    /* Toast Notification */
+    .toast-notice {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(50px);
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-accent);
+      color: #fff;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .toast-notice.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Stamped Badge Effect */
+    .stamp-text {
+      text-transform: uppercase;
+      font-family: var(--font-stencil);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Casualty Banner Falling Animation Overlay -->
+  <div id="flag-overlay" class="flag-animation-overlay">
+    <div class="falling-flag-banner">
+      <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">🫡 🚩</div>
+      <div class="falling-flag-title">CASUALTY REPORTED</div>
+      <div id="flag-soldier-text" class="falling-flag-subtitle">SOLDIER DOWN</div>
+      <p style="font-size: 0.85rem; color: #fecaca; margin-top: 0.5rem; font-family: var(--font-tech);">
+        Taps sounded. Memorial plaque permanently etched on the Wall.
+      </p>
+    </div>
+  </div>
+
+  <!-- Simulation Control Bar -->
+  <div class="sim-bar">
+    <span>⏱️ <strong>MISSION TIME CONTROL:</strong></span>
+    <span>Simulate November Day:</span>
+    <div class="sim-pills" id="sim-pills">
+      <button class="sim-pill" data-day="1">Day 1</button>
+      <button class="sim-pill active" data-day="5">Day 5 (Current)</button>
+      <button class="sim-pill medal-pill" data-day="7">Day 7 🥉</button>
+      <button class="sim-pill medal-pill" data-day="14">Day 14 🥈</button>
+      <button class="sim-pill medal-pill" data-day="21">Day 21 🥇</button>
+      <button class="sim-pill medal-pill" data-day="30">Day 30 🎖️</button>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="command-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <div class="insignia-badge">NNN</div>
+        <div class="brand-text">
+          <h1>Defense Command</h1>
+          <span>OPERATION AUTUMN FORTITUDE // 2026</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#sitrep" class="nav-link-btn">SitRep</a>
+        <a href="#enlist" class="nav-link-btn">Enlist</a>
+        <a href="#wall" class="nav-link-btn">Wall of Casualties</a>
+        <a href="#honor" class="nav-link-btn">Hall of Honor</a>
+        <a href="#intel" class="nav-link-btn">Leaderboard</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="btn-sound-toggle" class="btn-audio-toggle active" title="Toggle Military Audio FX">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">AUDIO: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero-section">
+      <div class="hero-badge-tag">
+        <span>🛡️</span>
+        <span>DEFCON LEVEL 2 — ACTIVE CAMPAIGN</span>
+      </div>
+      <h2 class="hero-title">
+        Enlist. Endure.<br>
+        <span class="highlight">Survive November.</span>
+      </h2>
+      <div class="hero-motto">"Stay Hydrated. Stay Focused. Do Not Fold."</div>
+      <p class="hero-desc">
+        Welcome to Operation Autumn Fortitude, the military-grade comedy endurance challenge.
+        Enlist your soldier, track the battalions still standing, pay respects to fallen comrades on the Wall of Casualties,
+        and earn your medals in the Hall of Honor.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#enlist" class="btn-military btn-gold">
+          <span>🎖️</span> Enlist Soldier
+        </a>
+        <button id="btn-hero-casualty" class="btn-military btn-danger-casualty">
+          <span>🚩</span> Report a Casualty
+        </button>
+        <a href="#wall" class="btn-military btn-olive">
+          <span>🫡</span> Wall of Casualties
+        </a>
+      </div>
+    </section>
+
+    <!-- SITREP PANEL: LIVE COUNTERS & PROGRESS BAR -->
+    <section id="sitrep" class="sitrep-panel">
+      <div class="progress-box">
+        <div class="progress-header">
+          <div class="progress-title">
+            <span>📅</span>
+            <span id="sitrep-day-label">DAY 5 OF 30</span>
+          </div>
+          <div class="progress-percent" id="sitrep-day-percent">16.7% COMPLETED</div>
+        </div>
+        <div class="bar-container">
+          <div class="bar-fill" id="sitrep-bar-fill" style="width: 16.7%;"></div>
+        </div>
+      </div>
+
+      <div class="counters-grid">
+        <div class="counter-card enlisted">
+          <div class="counter-label">
+            <span>🪖</span> Enlisted Troops
+          </div>
+          <div class="counter-value" id="count-enlisted">14,892</div>
+          <div class="counter-sub">Registered fighters</div>
+        </div>
+
+        <div class="counter-card standing">
+          <div class="counter-label">
+            <span>⚡</span> Still Standing
+          </div>
+          <div class="counter-value" id="count-standing">12,473</div>
+          <div class="counter-sub">Unbroken resolve</div>
+        </div>
+
+        <div class="counter-card casualties">
+          <div class="counter-label">
+            <span>🚩</span> Casualties
+          </div>
+          <div class="counter-value" id="count-casualties">2,419</div>
+          <div class="counter-sub">Fell in battle</div>
+        </div>
+
+        <div class="counter-card rate">
+          <div class="counter-label">
+            <span>📊</span> Survival Rate
+          </div>
+          <div class="counter-value" id="count-rate">83.8%</div>
+          <div class="counter-sub">Battalion retention</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENLISTMENT STATION & DOG TAG PREVIEW -->
+    <section id="enlist" class="section-wrap">
+      <div class="section-title-wrap">
+        <h3 class="section-title">
+          <span>🪖</span> 1. Enlistment Station
+        </h3>
+        <span class="section-badge">NO REAL NAMES OR EMAILS REQUIRED</span>
+      </div>
+
+      <div class="enlist-grid">
+        <!-- Form or Active Soldier View -->
+        <div id="enlist-form-container" class="enlist-card">
+          <form id="enlist-form">
+            <div class="form-group">
+              <label for="enlist-rank" class="form-label">Military Rank & Title (Optional)</label>
+              <select id="enlist-rank" class="form-control">
+                <option value="Recruit">Recruit (Default)</option>
+                <option value="Pvt.">Private (Pvt.)</option>
+                <option value="Cpl.">Corporal (Cpl.)</option>
+                <option value="Sgt.">Sergeant (Sgt.)</option>
+                <option value="Master Sgt.">Master Sergeant (MSgt.)</option>
+                <option value="Lt.">Lieutenant (Lt.)</option>
+                <option value="Capt.">Captain (Capt.)</option>
+                <option value="Major">Major</option>
+                <option value="Col.">Colonel (Col.)</option>
+                <option value="Gen.">General</option>
+                <option value="Operative">Tactical Operative</option>
+                <option value="Cyber Scout">Cyber Scout</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="enlist-name" class="form-label">Soldier Callsign / Nickname *</label>
+              <input type="text" id="enlist-name" class="form-control" placeholder="e.g. IronGlance, ColdShower42, Noodler" maxlength="24" required>
+            </div>
+
+            <div class="checkbox-wrap">
+              <input type="checkbox" id="enlist-oath" required checked>
+              <label for="enlist-oath">
+                I solemnly pledge on my comedic honor to withstand late-night doomscrolling, rogue algorithms, and 2 AM cravings throughout November.
+              </label>
+            </div>
+
+            <button type="submit" class="btn-military btn-gold" style="width: 100%;">
+              <span>✍️</span> Enlist & Mint Dog Tag
+            </button>
+          </form>
+
+          <!-- Active Enlisted Display (Shown once enlisted) -->
+          <div id="active-soldier-banner" class="active-soldier-card" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="stamp-text" style="color: var(--gold-bright); font-size: 0.9rem;">ACTIVE DUTY RECORD</span>
+              <span class="dog-tag-status">STANDING STRONG</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              You are currently enlisted and enduring the campaign. Keep your guard up, soldier!
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button id="btn-self-casualty" class="btn-military btn-danger-casualty" style="flex: 1;">
+                <span>🚩</span> Report My Own Casualty
+              </button>
+              <button id="btn-reenlist-switch" class="btn-military btn-olive">
+                <span>🔄</span> Switch / Re-enlist
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stamped Dog Tag Display -->
+        <div class="dog-tag-preview" id="dog-tag-badge">
+          <div class="dog-tag-hole"></div>
+          <div class="dog-tag-rivets">
+            <div class="rivet"></div>
+            <div class="rivet"></div>
+          </div>
+          <div>
+            <div class="dog-tag-header">DEPT. OF DEFENSE // NNN CORPS</div>
+            <div class="dog-tag-body">
+              <div class="dog-tag-serial" id="tag-serial">NNN-0427</div>
+              <div class="dog-tag-name" id="tag-name">RECRUIT ANONYMOUS</div>
+              <div id="tag-status" class="dog-tag-status">
+                <span>🟢</span> STATUS: ACTIVE & VIGILANT
+              </div>
+            </div>
+          </div>
+          <div class="dog-tag-footer">
+            <span id="tag-date">ISSUED: NOV 1, 2026</span>
+            <span>BLOOD TYPE: COFFEE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALL OF CASUALTIES (MEMORIAL PLAQUES & SALUTES) -->
+    <section id="wall" class="section-wrap">
+      <div class="section-title-wrap">
+        <h3 class="section-title">
+          <span>🥀</span> 2. Wall of Casualties
+        </h3>
+        <button id="btn-open-casualty-modal" class="btn-military btn-danger-casualty" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+          <span>🚩</span> Report a Casualty
+        </button>
+      </div>
+
+      <div class="casualties-toolbar">
+        <div class="filter-pills" id="filter-pills">
+          <button class="filter-pill active" data-filter="all">All Casualties</button>
+          <button class="filter-pill" data-filter="Algorithm betrayed me">Algorithm Ambush</button>
+          <button class="filter-pill" data-filter="Weak moment">Weak Moment</button>
+          <button class="filter-pill" data-filter="Peer pressure">Peer Pressure</button>
+          <button class="filter-pill" data-filter="Other">Other</button>
+        </div>
+
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="casualty-search" class="form-control" placeholder="Search callsign or reason...">
+        </div>
+      </div>
+
+      <div class="plaques-grid" id="plaques-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- HALL OF HONOR (SURVIVOR TIERS & MEDAL OF HONOR) -->
+    <section id="honor" class="section-wrap">
+      <div class="section-title-wrap">
+        <h3 class="section-title">
+          <span>🎖️</span> 3. Hall of Honor
+        </h3>
+        <span class="section-badge">SURVIVORS SHRINE</span>
+      </div>
+
+      <div class="hall-banner">
+        <div class="hall-header-content">
+          <div>
+            <h4 style="font-family: var(--font-stencil); font-size: 1.35rem; color: var(--gold-bright); margin-bottom: 0.4rem;">
+              THE SURVIVOR COMMENDATION CORPS
+            </h4>
+            <p class="hall-subtext">
+              Every week in November is a test of iron discipline and meme resilience.
+              Unlock endurance ribbons as days progress. Reach November 30 to claim the coveted
+              <strong>Medal of Honor</strong>.
+            </p>
+          </div>
+          <div>
+            <button id="btn-survival-action" class="btn-military btn-gold">
+              <span>🏆</span> Confirm Survival
+            </button>
+          </div>
+        </div>
+
+        <div class="medals-grid">
+          <!-- Bronze Day 7 -->
+          <div class="medal-card locked" id="medal-tier-7">
+            <div class="medal-icon-wrap" style="color: #cd7f32;">🥉</div>
+            <div class="medal-day-badge">DAY 7 UNLOCK</div>
+            <div class="medal-title">Iron Will Ribbon</div>
+            <div class="medal-desc">Weathered the brutal first 7 days of the gauntlet without flinching.</div>
+            <div class="medal-status-pill locked-pill" id="pill-tier-7">LOCKED (DAY 7)</div>
+          </div>
+
+          <!-- Silver Day 14 -->
+          <div class="medal-card locked" id="medal-tier-14">
+            <div class="medal-icon-wrap" style="color: #c0c0c0;">🥈</div>
+            <div class="medal-day-badge">DAY 14 UNLOCK</div>
+            <div class="medal-title">Fortitude Cross</div>
+            <div class="medal-desc">Conquered the midway mark. Halfway through the desert of temptation.</div>
+            <div class="medal-status-pill locked-pill" id="pill-tier-14">LOCKED (DAY 14)</div>
+          </div>
+
+          <!-- Gold Day 21 -->
+          <div class="medal-card locked" id="medal-tier-21">
+            <div class="medal-icon-wrap" style="color: #ffd700;">🥇</div>
+            <div class="medal-day-badge">DAY 21 UNLOCK</div>
+            <div class="medal-title">Steadfast Star</div>
+            <div class="medal-desc">Three grueling weeks standing firm. Only the home stretch remains.</div>
+            <div class="medal-status-pill locked-pill" id="pill-tier-21">LOCKED (DAY 21)</div>
+          </div>
+
+          <!-- Medal of Honor Day 30 -->
+          <div class="medal-card locked" id="medal-tier-30">
+            <div class="medal-icon-wrap" style="color: #ffb703;">🎖️</div>
+            <div class="medal-day-badge">DAY 30 UNLOCK</div>
+            <div class="medal-title">Medal of Honor</div>
+            <div class="medal-desc">Supreme triumph. Survived all 30 days of November. A legend among mortals.</div>
+            <div class="medal-status-pill locked-pill" id="pill-tier-30">LOCKED (NOV 30)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEL & LEADERBOARD SECTION -->
+    <section id="intel" class="section-wrap">
+      <div class="section-title-wrap">
+        <h3 class="section-title">
+          <span>📊</span> 4. Tactical Leaderboard & Analytics
+        </h3>
+        <span class="section-badge">INTELLIGENCE SITUATION REPORT</span>
+      </div>
+
+      <div class="intel-grid">
+        <!-- Longest Streaks -->
+        <div class="intel-panel">
+          <h4 class="intel-panel-title">
+            <span>🛡️</span> Longest Active Streaks
+          </h4>
+          <div class="streaks-list" id="streaks-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Most Common Casualty Reasons Bar Chart -->
+        <div class="intel-panel">
+          <h4 class="intel-panel-title">
+            <span>📉</span> Casualty Root Causes
+          </h4>
+          <div class="chart-box" id="casualty-chart-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- HONOR SYSTEM & RESET -->
+      <div class="honor-box">
+        <div class="honor-title">⭐ The Soldier's Code of Honor</div>
+        <p class="honor-text">
+          Operation Autumn Fortitude is 100% self-reported on the honor system. No reconnaissance satellites
+          or verification drones will enter your quarters. It is an honorable test of discipline, personal growth,
+          and comedic solidarity.
+        </p>
+        <div class="honor-actions">
+          <button id="btn-reset-data" class="btn-outline-danger">
+            <span>⚠️</span> Reset All Data & Re-enlist
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CASUALTY REPORT MODAL -->
+  <div class="modal-overlay" id="casualty-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🚩</span> REPORT CASUALTY INCIDENT
+        </div>
+        <button class="modal-close-btn" id="modal-close-casualty">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="casualty-form">
+          <div class="form-group">
+            <label for="cas-name" class="form-label">Soldier Callsign *</label>
+            <input type="text" id="cas-name" class="form-control" placeholder="Who fell?" maxlength="24" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cas-day" class="form-label">Day Fallen (1 - 30) *</label>
+            <select id="cas-day" class="form-control">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cas-reason" class="form-label">Primary Cause of Fall *</label>
+            <select id="cas-reason" class="form-control">
+              <option value="Algorithm betrayed me">Algorithm betrayed me</option>
+              <option value="Bad decision at 2AM">Bad decision at 2AM</option>
+              <option value="Weak moment">Weak moment</option>
+              <option value="Peer pressure">Peer pressure</option>
+              <option value="Accidental click in group chat">Accidental click in group chat</option>
+              <option value="Spicy anime recommendation">Spicy anime recommendation</option>
+              <option value="Hypnotized by late-night streaming">Hypnotized by late-night streaming</option>
+              <option value="Tactical blunder">Tactical blunder</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cas-notes" class="form-label">Incident Field Notes / Last Words (Optional)</label>
+            <textarea id="cas-notes" class="form-control" rows="3" maxlength="120" placeholder="e.g. YouTube autoplay ambushed me while researching historical pottery..."></textarea>
+            <div class="char-count"><span id="cas-chars-left">120</span> characters remaining</div>
+          </div>
+
+          <button type="submit" class="btn-military btn-danger-casualty" style="width: 100%;">
+            <span>🎺</span> Sound Taps & Record Incident
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURVIVAL CEREMONY / MEDAL MODAL -->
+  <div class="modal-overlay" id="survival-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title honor">
+          <span>🏆</span> CITATION FOR DISTINGUISHED SURVIVAL
+        </div>
+        <button class="modal-close-btn" id="modal-close-survival">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <div id="survival-medal-icon" style="font-size: 4rem; margin: 0.5rem 0;">🎖️</div>
+        <h3 id="survival-medal-title" style="font-family: var(--font-stencil); font-size: 1.5rem; color: var(--gold-bright); margin-bottom: 0.5rem;">
+          MEDAL OF HONOR CONFERRED
+        </h3>
+        <p id="survival-medal-citation" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5;">
+          For extraordinary courage, tactical hydration, and unwavering resistance against all online temptations throughout November.
+        </p>
+
+        <div style="background: var(--bg-dark); border: 1px solid var(--border-metal); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem;">
+          <div style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--text-dim);">HONOREE CALLSIGN</div>
+          <div id="survival-recipient" style="font-family: var(--font-stencil); font-size: 1.3rem; color: #fff; margin: 0.2rem 0;">RECRUIT COLDSHOWER</div>
+          <div id="survival-tier-desc" style="font-family: var(--font-tech); font-size: 0.85rem; color: var(--gold-accent);">ACHIEVEMENT: SURVIVED DAY 30</div>
+        </div>
+
+        <button id="btn-download-cert" class="btn-military btn-gold" style="width: 100%; margin-bottom: 0.5rem;">
+          <span>🎖️</span> Salute & Claim Commendation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM DOCK -->
+  <div class="mobile-dock">
+    <button id="dock-btn-enlist" class="dock-btn btn-military btn-gold">
+      <span>🪖</span> Enlist
+    </button>
+    <button id="dock-btn-casualty" class="dock-btn btn-military btn-danger-casualty">
+      <span>🚩</span> Casualty
+    </button>
+    <button id="dock-btn-wall" class="dock-btn btn-military btn-olive">
+      <span>🫡</span> Plaques
+    </button>
+    <button id="dock-btn-honor" class="dock-btn btn-military" style="background: #27272a; color: #f59e0b; border: 1px solid #71717a;">
+      <span>🎖️</span> Honor
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-notice" id="toast-notice">Notice text</div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        "Self-improvement is a personal journey. This site is for entertainment."
+      </div>
+      <p class="footer-sub">
+        Operation Autumn Fortitude // No Nut November Memorial Defense Command.<br>
+        All wording tongue-in-cheek & PG-13. Press [F] on your keyboard anytime to salute fallen comrades.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       SOUND SYNTHESIZER & JAVASCRIPT APPLICATION CORE
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. SOUND SYNTHESIZER (Web Audio API - Pure JS, 0 dependencies)
+       -------------------------------------------------------------------------- */
+    class MilitarySoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type = 'sine', startTime = 0, duration = 0.2, gainLevel = 0.15) {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + startTime);
+
+          gain.gain.setValueAtTime(gainLevel, this.ctx.currentTime + startTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(this.ctx.currentTime + startTime);
+          osc.stop(this.ctx.currentTime + startTime + duration);
+        } catch (e) {
+          // Audio safe fail
+        }
+      }
+
+      // Bugle military fanfare (Enlistment / Victory)
+      playFanfare() {
+        this.init();
+        const notes = [
+          { f: 261.63, d: 0.15, t: 0 },    // C4
+          { f: 329.63, d: 0.15, t: 0.15 }, // E4
+          { f: 392.00, d: 0.2,  t: 0.3 },  // G4
+          { f: 523.25, d: 0.45, t: 0.5 }   // C5
+        ];
+        notes.forEach(n => this.playTone(n.f, 'triangle', n.t, n.d, 0.18));
+      }
+
+      // Taps solemn cadence (Casualty report / F salute)
+      playTaps() {
+        this.init();
+        const notes = [
+          { f: 392.00, d: 0.35, t: 0 },    // G4
+          { f: 392.00, d: 0.35, t: 0.4 },  // G4
+          { f: 523.25, d: 0.6,  t: 0.8 },  // C5
+          { f: 392.00, d: 0.8,  t: 1.45 }  // G4
+        ];
+        notes.forEach(n => this.playTone(n.f, 'sine', n.t, n.d, 0.14));
+      }
+
+      // Metal clink (Dog tag)
+      playClink() {
+        this.init();
+        this.playTone(1800, 'square', 0, 0.05, 0.05);
+        this.playTone(3200, 'sine', 0.02, 0.1, 0.08);
+      }
+
+      // Quick salute chirp (F press)
+      playSalute() {
+        this.init();
+        this.playTone(523.25, 'triangle', 0, 0.12, 0.12);
+        this.playTone(659.25, 'triangle', 0.1, 0.2, 0.14);
+      }
+    }
+
+    const soundFX = new MilitarySoundFX();
+
+    /* --------------------------------------------------------------------------
+       2. PURE JAVASCRIPT CONFETTI ENGINE (Self-Contained)
+       -------------------------------------------------------------------------- */
+    class ConfettiEngine {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.active = false;
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      burst(count = 120) {
+        const colors = ['#ffd700', '#ffcc00', '#d4af37', '#e2e8e0', '#ef4444', '#4ade80'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: this.canvas.width / 2 + (Math.random() - 0.5) * 200,
+            y: this.canvas.height * 0.45,
+            w: Math.random() * 10 + 6,
+            h: Math.random() * 6 + 4,
+            vx: (Math.random() - 0.5) * 16,
+            vy: (Math.random() - 0.8) * 18,
+            gravity: 0.35,
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 12,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            opacity: 1
+          });
+        }
+
+        if (!this.active) {
+          this.active = true;
+          this.loop();
+        }
+      }
+
+      loop() {
+        if (!this.active) return;
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.98;
+          p.rotation += p.rotationSpeed;
+          p.opacity -= 0.007;
+
+          this.ctx.save();
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rotation * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.globalAlpha = Math.max(0, p.opacity);
+          this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          this.ctx.restore();
+
+          if (p.opacity <= 0 || p.y > this.canvas.height) {
+            this.particles.splice(i, 1);
+          }
+        }
+
+        if (this.particles.length > 0) {
+          requestAnimationFrame(() => this.loop());
+        } else {
+          this.active = false;
+        }
+      }
+    }
+
+    const confetti = new ConfettiEngine('confetti-canvas');
+
+    /* --------------------------------------------------------------------------
+       3. PROFANITY SANITIZER & DATA SANITIZATION (PG-13 Military Theme)
+       -------------------------------------------------------------------------- */
+    const vulgarWords = [
+      'fuck', 'shit', 'bitch', 'asshole', 'cunt', 'dick', 'cock', 'pussy', 
+      'bastard', 'slut', 'whore', 'nude', 'naked', 'porn', 'sex', 'fag', 'penis', 'vagina'
+    ];
+
+    function sanitizeText(str) {
+      if (!str) return '';
+      let clean = str;
+      vulgarWords.forEach(word => {
+        const reg = new RegExp(`\\b${word}\\b`, 'gi');
+        clean = clean.replace(reg, '[REDACTED]');
+      });
+      return clean.trim();
+    }
+
+    /* --------------------------------------------------------------------------
+       4. SEEDED SAMPLE DATA & LOCALSTORAGE STORE
+       -------------------------------------------------------------------------- */
+    const DEFAULT_CASUALTIES = [
+      {
+        id: 'cas-001',
+        name: 'Sgt. Pepperoni',
+        serial: 'NNN-0104',
+        day: 2,
+        reason: 'Algorithm betrayed me',
+        quote: 'Was searching for wholesome lasagna recipes. YouTube Shorts set a tactical ambush.',
+        salutes: 412,
+        time: 'Nov 2, 23:41 HRS'
+      },
+      {
+        id: 'cas-002',
+        name: 'Recruit CouchPotato',
+        serial: 'NNN-0891',
+        day: 3,
+        reason: 'Bad decision at 2AM',
+        quote: 'Staring into the dark ceiling. The 2 AM quiet hours breached my frontline.',
+        salutes: 289,
+        time: 'Nov 3, 02:18 HRS'
+      },
+      {
+        id: 'cas-003',
+        name: 'Capt. Caffeine',
+        serial: 'NNN-0442',
+        day: 4,
+        reason: 'Weak moment',
+        quote: 'Chugged three cold brews. Heart rate was 140 bpm. Willpower evaporated instantly.',
+        salutes: 175,
+        time: 'Nov 4, 16:02 HRS'
+      },
+      {
+        id: 'cas-004',
+        name: 'Pvt. Butterfingers',
+        serial: 'NNN-1138',
+        day: 4,
+        reason: 'Tactical blunder',
+        quote: 'Phone slipped onto my face. In the panic, my thumb tapped an old October tab.',
+        salutes: 531,
+        time: 'Nov 4, 21:55 HRS'
+      },
+      {
+        id: 'cas-005',
+        name: 'Spec. NightOwl',
+        serial: 'NNN-0077',
+        day: 5,
+        reason: 'Peer pressure',
+        quote: 'Discord buddy linked a deceptive meme labelled "Fresh RTX 5090 Leaks". It was not.',
+        salutes: 367,
+        time: 'Nov 5, 01:14 HRS'
+      },
+      {
+        id: 'cas-006',
+        name: 'Major Failure',
+        serial: 'NNN-0012',
+        day: 1,
+        reason: 'Weak moment',
+        quote: 'Lasted exactly 38 minutes into Nov 1. Set a personal speedrun record.',
+        salutes: 894,
+        time: 'Nov 1, 00:38 HRS'
+      },
+      {
+        id: 'cas-007',
+        name: 'Cpl. Doomscroll',
+        serial: 'NNN-2049',
+        day: 5,
+        reason: 'Algorithm betrayed me',
+        quote: 'The TikTok algorithm has machine learning tuned directly to my psychological weaknesses.',
+        salutes: 220,
+        time: 'Nov 5, 03:40 HRS'
+      },
+      {
+        id: 'cas-008',
+        name: 'Cadet Optimist',
+        serial: 'NNN-0314',
+        day: 3,
+        reason: 'Other',
+        quote: 'Thought "I will just check one meme." There is never just one meme.',
+        salutes: 198,
+        time: 'Nov 3, 19:22 HRS'
+      }
+    ];
+
+    const DEFAULT_LEADERBOARD = [
+      { rank: 1, name: 'Gen. IronGlance', serial: 'NNN-0001', days: 5, title: 'Commander in Chief' },
+      { rank: 2, name: 'Sgt. ColdShower', serial: 'NNN-0042', days: 5, title: 'Hydro Champion' },
+      { rank: 3, name: 'Pvt. TitaniumWill', serial: 'NNN-0777', days: 5, title: 'Steadfast Shield' },
+      { rank: 4, name: 'Capt. PushupsDaily', serial: 'NNN-1337', days: 5, title: 'Endurance Vanguard' },
+      { rank: 5, name: 'Operative GrassToucher', serial: 'NNN-2401', days: 5, title: 'Outdoor Specialist' }
+    ];
+
+    // Local Storage Wrapper
+    const Storage = {
+      getKey(key, defaultVal) {
+        try {
+          const val = localStorage.getItem('NNN_' + key);
+          return val ? JSON.parse(val) : defaultVal;
+        } catch (e) {
+          return defaultVal;
+        }
+      },
+      setKey(key, val) {
+        try {
+          localStorage.setItem('NNN_' + key, JSON.stringify(val));
+        } catch (e) {}
+      },
+      clear() {
+        try {
+          Object.keys(localStorage).forEach(k => {
+            if (k.startsWith('NNN_')) localStorage.removeItem(k);
+          });
+        } catch (e) {}
+      }
+    };
+
+    /* --------------------------------------------------------------------------
+       5. APPLICATION STATE
+       -------------------------------------------------------------------------- */
+    let currentSimDay = Storage.getKey('simDay', 5);
+    let casualtiesList = Storage.getKey('casualties', DEFAULT_CASUALTIES);
+    let userSoldier = Storage.getKey('userSoldier', null);
+    let baseEnlisted = 14892;
+    let salutedIds = Storage.getKey('salutedIds', []);
+
+    /* --------------------------------------------------------------------------
+       6. DOM ELEMENTS
+       -------------------------------------------------------------------------- */
+    const countEnlistedEl = document.getElementById('count-enlisted');
+    const countStandingEl = document.getElementById('count-standing');
+    const countCasualtiesEl = document.getElementById('count-casualties');
+    const countRateEl = document.getElementById('count-rate');
+    const sitrepDayLabelEl = document.getElementById('sitrep-day-label');
+    const sitrepDayPercentEl = document.getElementById('sitrep-day-percent');
+    const sitrepBarFillEl = document.getElementById('sitrep-bar-fill');
+
+    const enlistForm = document.getElementById('enlist-form');
+    const enlistRankInput = document.getElementById('enlist-rank');
+    const enlistNameInput = document.getElementById('enlist-name');
+    const enlistFormContainer = document.getElementById('enlist-form-container');
+    const activeSoldierBanner = document.getElementById('active-soldier-banner');
+    const dogTagBadge = document.getElementById('dog-tag-badge');
+    const tagSerial = document.getElementById('tag-serial');
+    const tagName = document.getElementById('tag-name');
+    const tagStatus = document.getElementById('tag-status');
+    const tagDate = document.getElementById('tag-date');
+
+    const plaquesContainer = document.getElementById('plaques-container');
+    const filterPills = document.getElementById('filter-pills');
+    const casualtySearch = document.getElementById('casualty-search');
+
+    const casualtyModal = document.getElementById('casualty-modal');
+    const survivalModal = document.getElementById('survival-modal');
+    const casualtyForm = document.getElementById('casualty-form');
+    const casDaySelect = document.getElementById('cas-day');
+    const casNotesInput = document.getElementById('cas-notes');
+    const casCharsLeft = document.getElementById('cas-chars-left');
+
+    const streaksListContainer = document.getElementById('streaks-list');
+    const chartContainer = document.getElementById('casualty-chart-container');
+    const toastNotice = document.getElementById('toast-notice');
+
+    /* --------------------------------------------------------------------------
+       7. HELPER FUNCTIONS
+       -------------------------------------------------------------------------- */
+    function showToast(msg) {
+      toastNotice.textContent = msg;
+      toastNotice.classList.add('show');
+      setTimeout(() => {
+        toastNotice.classList.remove('show');
+      }, 3200);
+    }
+
+    function generateSerial() {
+      const num = Math.floor(Math.random() * 9000 + 1000);
+      return 'NNN-' + num;
+    }
+
+    function formatNumber(num) {
+      return num.toLocaleString();
+    }
+
+    /* --------------------------------------------------------------------------
+       8. SITREP COUNTERS & DAY PROGRESS CALCULATION
+       -------------------------------------------------------------------------- */
+    function updateSitRep() {
+      const totalEnlisted = baseEnlisted + (userSoldier ? 1 : 0);
+      const totalCasualties = 2419 + (casualtiesList.length - DEFAULT_CASUALTIES.length) + (userSoldier && userSoldier.status === 'FALLEN' ? 1 : 0);
+      const stillStanding = Math.max(0, totalEnlisted - totalCasualties);
+      const survivalRate = ((stillStanding / totalEnlisted) * 100).toFixed(1);
+
+      countEnlistedEl.textContent = formatNumber(totalEnlisted);
+      countStandingEl.textContent = formatNumber(stillStanding);
+      countCasualtiesEl.textContent = formatNumber(totalCasualties);
+      countRateEl.textContent = survivalRate + '%';
+
+      sitrepDayLabelEl.textContent = `DAY ${currentSimDay} OF 30`;
+      const pct = Math.min(100, ((currentSimDay / 30) * 100)).toFixed(1);
+      sitrepDayPercentEl.textContent = pct + '% COMPLETED';
+      sitrepBarFillEl.style.width = pct + '%';
+
+      updateHallOfHonorMedals();
+    }
+
+    /* --------------------------------------------------------------------------
+       9. ENLISTMENT & DOG TAG LOGIC
+       -------------------------------------------------------------------------- */
+    function renderUserDogTag() {
+      if (userSoldier) {
+        enlistForm.style.display = 'none';
+        activeSoldierBanner.style.display = 'block';
+
+        tagSerial.textContent = userSoldier.serial;
+        tagName.textContent = `${userSoldier.rank} ${userSoldier.name}`;
+        tagDate.textContent = 'ISSUED: ' + userSoldier.date;
+
+        if (userSoldier.status === 'FALLEN') {
+          tagStatus.className = 'dog-tag-status fallen';
+          tagStatus.innerHTML = '<span>🔴</span> STATUS: FALLEN (DAY ' + userSoldier.fallDay + ')';
+        } else {
+          tagStatus.className = 'dog-tag-status';
+          tagStatus.innerHTML = '<span>🟢</span> STATUS: ACTIVE & VIGILANT';
+        }
+      } else {
+        enlistForm.style.display = 'block';
+        activeSoldierBanner.style.display = 'none';
+        tagSerial.textContent = 'NNN-0427';
+        tagName.textContent = 'RECRUIT ANONYMOUS';
+        tagStatus.className = 'dog-tag-status';
+        tagStatus.innerHTML = '<span>🟢</span> STATUS: PENDING ENLISTMENT';
+        tagDate.textContent = 'ISSUED: NOV 1, 2026';
+      }
+    }
+
+    enlistForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawName = enlistNameInput.value.trim();
+      const cleanName = sanitizeText(rawName);
+
+      if (!cleanName) {
+        showToast('Please enter a valid callsign.');
+        return;
+      }
+
+      const rank = enlistRankInput.value;
+      const serial = generateSerial();
+
+      userSoldier = {
+        name: cleanName,
+        rank: rank,
+        serial: serial,
+        date: `NOV ${currentSimDay}, 2026`,
+        status: 'STANDING',
+        fallDay: null
+      };
+
+      Storage.setKey('userSoldier', userSoldier);
+      soundFX.playFanfare();
+      confetti.burst(60);
+      renderUserDogTag();
+      updateSitRep();
+      renderLeaderboard();
+      showToast(`Soldier enlisted! Dog Tag ${serial} minted.`);
+    });
+
+    document.getElementById('btn-reenlist-switch').addEventListener('click', () => {
+      userSoldier = null;
+      Storage.setKey('userSoldier', null);
+      renderUserDogTag();
+      updateSitRep();
+      showToast('Enlistment cleared. Enter new callsign.');
+      enlistNameInput.focus();
+    });
+
+    document.getElementById('btn-self-casualty').addEventListener('click', () => {
+      if (!userSoldier) return;
+      openCasualtyModal(userSoldier.name);
+    });
+
+    /* --------------------------------------------------------------------------
+       10. WALL OF CASUALTIES (MEMORIAL PLAQUES & SALUTES)
+       -------------------------------------------------------------------------- */
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function renderCasualtyPlaques() {
+      plaquesContainer.innerHTML = '';
+
+      const filtered = casualtiesList.filter(c => {
+        const matchesFilter = (currentFilter === 'all') || (c.reason === currentFilter);
+        const matchesSearch = !searchQuery || 
+          c.name.toLowerCase().includes(searchQuery) || 
+          c.reason.toLowerCase().includes(searchQuery) ||
+          c.quote.toLowerCase().includes(searchQuery);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        plaquesContainer.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 2.5rem; color: var(--text-dim); font-family: var(--font-tech);">
+            NO CASUALTIES MATCH CURRENT FILTER. THE DEFENSE LINE HOLDS.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isSaluted = salutedIds.includes(item.id);
+        const card = document.createElement('div');
+        card.className = `memorial-plaque ${item.isNew ? 'newly-fallen' : ''}`;
+        card.id = `plaque-${item.id}`;
+
+        card.innerHTML = `
+          <div class="plaque-header">
+            <div class="plaque-soldier">
+              <span class="plaque-soldier-name">${escapeHTML(item.name)}</span>
+              <span class="plaque-serial">${escapeHTML(item.serial)}</span>
+            </div>
+            <div class="plaque-day-badge">FELL ON DAY ${item.day}</div>
+          </div>
+          <div class="plaque-reason-tag">⚠️ ${escapeHTML(item.reason)}</div>
+          <div class="plaque-incident-quote">"${escapeHTML(item.quote)}"</div>
+          <div class="plaque-footer">
+            <span class="plaque-time">${escapeHTML(item.time)}</span>
+            <button class="btn-salute ${isSaluted ? 'saluted' : ''}" data-id="${item.id}" title="Press [F] to pay respects">
+              <span>🫡</span> Salute [F] (<span class="salute-count">${item.salutes}</span>)
+            </button>
+          </div>
+        `;
+
+        plaquesContainer.appendChild(card);
+      });
+
+      // Bind salute buttons
+      document.querySelectorAll('.btn-salute').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = btn.getAttribute('data-id');
+          handleSalute(id, btn);
+        });
+      });
+    }
+
+    function handleSalute(id, btnElement) {
+      const item = casualtiesList.find(c => c.id === id);
+      if (!item) return;
+
+      item.salutes += 1;
+      if (!salutedIds.includes(id)) {
+        salutedIds.push(id);
+      }
+      Storage.setKey('salutedIds', salutedIds);
+      Storage.setKey('casualties', casualtiesList);
+
+      soundFX.playSalute();
+
+      // Spawn floating salute text
+      const pop = document.createElement('span');
+      pop.className = 'salute-pop';
+      pop.textContent = '🫡 +1';
+      btnElement.appendChild(pop);
+      setTimeout(() => pop.remove(), 800);
+
+      const countEl = btnElement.querySelector('.salute-count');
+      if (countEl) countEl.textContent = item.salutes;
+      btnElement.classList.add('saluted');
+    }
+
+    // Keyboard 'F' Salute Shortcut
+    window.addEventListener('keydown', (e) => {
+      // Don't trigger if user is typing in an input or textarea
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'f' || e.key === 'F') {
+        const firstSaluteBtn = document.querySelector('.btn-salute');
+        if (firstSaluteBtn) {
+          const id = firstSaluteBtn.getAttribute('data-id');
+          handleSalute(id, firstSaluteBtn);
+          showToast('🫡 Respects paid with key [F]!');
+        }
+      }
+    });
+
+    // Filter pills click
+    filterPills.addEventListener('click', (e) => {
+      if (e.target.classList.contains('filter-pill')) {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        e.target.classList.add('active');
+        currentFilter = e.target.getAttribute('data-filter');
+        renderCasualtyPlaques();
+      }
+    });
+
+    // Search query
+    casualtySearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderCasualtyPlaques();
+    });
+
+    /* --------------------------------------------------------------------------
+       11. REPORT CASUALTY MODAL & SUBMISSION
+       -------------------------------------------------------------------------- */
+    function openCasualtyModal(prefillName = '') {
+      // Populate day dropdown up to current simulation day
+      casDaySelect.innerHTML = '';
+      for (let d = 1; d <= 30; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `Day ${d} of November`;
+        if (d === currentSimDay) opt.selected = true;
+        casDaySelect.appendChild(opt);
+      }
+
+      const casNameInput = document.getElementById('cas-name');
+      if (prefillName) {
+        casNameInput.value = prefillName;
+      } else if (userSoldier) {
+        casNameInput.value = `${userSoldier.rank} ${userSoldier.name}`;
+      } else {
+        casNameInput.value = '';
+      }
+
+      casNotesInput.value = '';
+      casCharsLeft.textContent = '120';
+
+      casualtyModal.classList.add('active');
+    }
+
+    function closeCasualtyModal() {
+      casualtyModal.classList.remove('active');
+    }
+
+    document.getElementById('modal-close-casualty').addEventListener('click', closeCasualtyModal);
+    document.getElementById('btn-open-casualty-modal').addEventListener('click', () => openCasualtyModal());
+    document.getElementById('btn-hero-casualty').addEventListener('click', () => openCasualtyModal());
+    document.getElementById('dock-btn-casualty').addEventListener('click', () => openCasualtyModal());
+
+    casNotesInput.addEventListener('input', () => {
+      const rem = 120 - casNotesInput.value.length;
+      casCharsLeft.textContent = rem;
+    });
+
+    casualtyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawName = document.getElementById('cas-name').value.trim();
+      const cleanName = sanitizeText(rawName) || 'Fallen Soldier';
+      const day = parseInt(casDaySelect.value, 10);
+      const reason = document.getElementById('cas-reason').value;
+      const rawNotes = casNotesInput.value.trim();
+      const cleanNotes = sanitizeText(rawNotes) || 'Frontline integrity lost to tactical fatigue.';
+
+      const newCasualty = {
+        id: 'cas-' + Date.now(),
+        name: cleanName,
+        serial: generateSerial(),
+        day: day,
+        reason: reason,
+        quote: cleanNotes,
+        salutes: 1,
+        time: `Nov ${day}, ${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')} HRS`,
+        isNew: true
+      };
+
+      // Check if user is reporting their own casualty
+      if (userSoldier && (cleanName.includes(userSoldier.name) || cleanName === userSoldier.name)) {
+        userSoldier.status = 'FALLEN';
+        userSoldier.fallDay = day;
+        Storage.setKey('userSoldier', userSoldier);
+        renderUserDogTag();
+      }
+
+      casualtiesList.unshift(newCasualty);
+      Storage.setKey('casualties', casualtiesList);
+
+      closeCasualtyModal();
+
+      // Trigger Falling Flag Animation & Taps Audio
+      soundFX.playTaps();
+      triggerFallingFlagOverlay(cleanName, day, reason);
+
+      updateSitRep();
+      renderCasualtyPlaques();
+      renderCasualtyChart();
+      renderLeaderboard();
+
+      // Smooth scroll to Wall of Casualties
+      setTimeout(() => {
+        document.getElementById('wall').scrollIntoView({ behavior: 'smooth' });
+      }, 1000);
+    });
+
+    function triggerFallingFlagOverlay(name, day, reason) {
+      const overlay = document.getElementById('flag-overlay');
+      const textEl = document.getElementById('flag-soldier-text');
+      textEl.textContent = `${name} fell on Day ${day} (${reason})`;
+      overlay.classList.add('show');
+
+      setTimeout(() => {
+        overlay.classList.remove('show');
+      }, 2500);
+    }
+
+    /* --------------------------------------------------------------------------
+       12. HALL OF HONOR & SURVIVOR TIERS
+       -------------------------------------------------------------------------- */
+    function updateHallOfHonorMedals() {
+      const tiers = [
+        { day: 7, cardId: 'medal-tier-7', pillId: 'pill-tier-7', name: 'Iron Will Ribbon' },
+        { day: 14, cardId: 'medal-tier-14', pillId: 'pill-tier-14', name: 'Fortitude Cross' },
+        { day: 21, cardId: 'medal-tier-21', pillId: 'pill-tier-21', name: 'Steadfast Star' },
+        { day: 30, cardId: 'medal-tier-30', pillId: 'pill-tier-30', name: 'Medal of Honor' }
+      ];
+
+      tiers.forEach(t => {
+        const card = document.getElementById(t.cardId);
+        const pill = document.getElementById(t.pillId);
+        if (currentSimDay >= t.day) {
+          card.classList.remove('locked');
+          card.classList.add('unlocked');
+          pill.className = 'medal-status-pill unlocked-pill';
+          pill.textContent = `UNLOCKED (DAY ${t.day})`;
+        } else {
+          card.classList.add('locked');
+          card.classList.remove('unlocked');
+          pill.className = 'medal-status-pill locked-pill';
+          pill.textContent = `LOCKED (DAY ${t.day})`;
+        }
+      });
+    }
+
+    const btnSurvivalAction = document.getElementById('btn-survival-action');
+    btnSurvivalAction.addEventListener('click', () => {
+      openSurvivalCeremony();
+    });
+
+    function openSurvivalCeremony() {
+      // Check user eligibility
+      const recipientName = userSoldier ? `${userSoldier.rank} ${userSoldier.name}` : 'Soldier of November';
+      const isFallen = userSoldier && userSoldier.status === 'FALLEN';
+
+      const modalTitle = document.getElementById('survival-medal-title');
+      const modalCitation = document.getElementById('survival-medal-citation');
+      const modalIcon = document.getElementById('survival-medal-icon');
+      const modalRecipient = document.getElementById('survival-recipient');
+      const modalTierDesc = document.getElementById('survival-tier-desc');
+
+      modalRecipient.textContent = recipientName;
+
+      if (isFallen) {
+        modalIcon.textContent = '🥀';
+        modalTitle.textContent = 'VALOROUS IN DEFEAT';
+        modalCitation.textContent = `Honorable commendation for standing valiantly until Day ${userSoldier.fallDay}. Your efforts are forever etched on the Wall.`;
+        modalTierDesc.textContent = `FALLEN VETERAN CITATION`;
+      } else if (currentSimDay >= 30) {
+        modalIcon.textContent = '🎖️';
+        modalTitle.textContent = 'THE GRAND MEDAL OF HONOR';
+        modalCitation.textContent = 'For supreme tactical willpower, conquering all 30 days of Operation Autumn Fortitude with unyielding honor!';
+        modalTierDesc.textContent = 'FULL CAMPAIGN SURVIVOR (DAY 30)';
+        soundFX.playFanfare();
+        confetti.burst(160);
+      } else if (currentSimDay >= 21) {
+        modalIcon.textContent = '🥇';
+        modalTitle.textContent = 'THE STEADFAST STAR (DAY 21)';
+        modalCitation.textContent = 'Three weeks unbroken in the field. You stand on the threshold of November immortality!';
+        modalTierDesc.textContent = 'DAY 21 GOLD COMMENDATION';
+        soundFX.playFanfare();
+        confetti.burst(100);
+      } else if (currentSimDay >= 14) {
+        modalIcon.textContent = '🥈';
+        modalTitle.textContent = 'THE FORTITUDE CROSS (DAY 14)';
+        modalCitation.textContent = 'The midway barrier has fallen before your discipline. Two solid weeks of survival logged!';
+        modalTierDesc.textContent = 'DAY 14 SILVER COMMENDATION';
+        soundFX.playFanfare();
+        confetti.burst(80);
+      } else if (currentSimDay >= 7) {
+        modalIcon.textContent = '🥉';
+        modalTitle.textContent = 'THE IRON WILL RIBBON (DAY 7)';
+        modalCitation.textContent = 'First grueling week completed. The early wave casualties did not claim your callsign.';
+        modalTierDesc.textContent = 'DAY 7 BRONZE COMMENDATION';
+        soundFX.playFanfare();
+        confetti.burst(60);
+      } else {
+        modalIcon.textContent = '🛡️';
+        modalTitle.textContent = 'CAMPAIGN IN PROGRESS';
+        modalCitation.textContent = `Currently on Day ${currentSimDay} of 30. Day 7 unlocks the Bronze Ribbon. Hold the line, soldier!`;
+        modalTierDesc.textContent = `STREAK: ${currentSimDay} DAYS UNBROKEN`;
+      }
+
+      survivalModal.classList.add('active');
+    }
+
+    document.getElementById('modal-close-survival').addEventListener('click', () => {
+      survivalModal.classList.remove('active');
+    });
+
+    document.getElementById('btn-download-cert').addEventListener('click', () => {
+      soundFX.playSalute();
+      showToast('🎖️ Commendation affirmed and recorded in Defense archives!');
+      survivalModal.classList.remove('active');
+    });
+
+    /* --------------------------------------------------------------------------
+       13. LEADERBOARD & CASUALTY ROOT CAUSES CHART
+       -------------------------------------------------------------------------- */
+    function renderLeaderboard() {
+      streaksListContainer.innerHTML = '';
+
+      let list = [...DEFAULT_LEADERBOARD];
+      if (userSoldier && userSoldier.status !== 'FALLEN') {
+        list.unshift({
+          rank: 1,
+          name: `${userSoldier.rank} ${userSoldier.name} (YOU)`,
+          serial: userSoldier.serial,
+          days: currentSimDay,
+          title: 'Active Fighter'
+        });
+      }
+
+      list.slice(0, 6).forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'streak-item';
+        row.innerHTML = `
+          <div class="streak-rank">#${idx + 1}</div>
+          <div class="streak-info">
+            <div class="streak-name">${escapeHTML(item.name)}</div>
+            <div class="streak-meta">${item.title} // ${escapeHTML(item.serial)}</div>
+          </div>
+          <div class="streak-days">${Math.max(item.days, currentSimDay)} Days</div>
+        `;
+        streaksListContainer.appendChild(row);
+      });
+    }
+
+    function renderCasualtyChart() {
+      chartContainer.innerHTML = '';
+
+      // Count occurrences
+      const reasonCounts = {};
+      casualtiesList.forEach(c => {
+        reasonCounts[c.reason] = (reasonCounts[c.reason] || 0) + 1;
+      });
+
+      const total = casualtiesList.length || 1;
+      const sortedReasons = Object.keys(reasonCounts).sort((a, b) => reasonCounts[b] - reasonCounts[a]);
+
+      sortedReasons.forEach(reason => {
+        const count = reasonCounts[reason];
+        const pct = Math.round((count / total) * 100);
+
+        const row = document.createElement('div');
+        row.className = 'chart-bar-row';
+        row.innerHTML = `
+          <div class="chart-bar-labels">
+            <span class="chart-reason-name">${escapeHTML(reason)}</span>
+            <span class="chart-reason-count">${count} fallen (${pct}%)</span>
+          </div>
+          <div class="chart-bar-track">
+            <div class="chart-bar-value" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        chartContainer.appendChild(row);
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       14. MISSION TIME CONTROL (SIMULATION PILLS)
+       -------------------------------------------------------------------------- */
+    const simPillsContainer = document.getElementById('sim-pills');
+    simPillsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sim-pill');
+      if (!btn) return;
+
+      document.querySelectorAll('.sim-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const targetDay = parseInt(btn.getAttribute('data-day'), 10);
+      currentSimDay = targetDay;
+      Storage.setKey('simDay', currentSimDay);
+
+      soundFX.playClink();
+      updateSitRep();
+      renderLeaderboard();
+
+      if (currentSimDay === 30) {
+        showToast('🎉 November 30 reached! Medal of Honor is now available in Hall of Honor!');
+      } else {
+        showToast(`Simulation updated: Day ${currentSimDay} of November.`);
+      }
+    });
+
+    // Audio Mute Toggle
+    const btnSoundToggle = document.getElementById('btn-sound-toggle');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundLabel = document.getElementById('sound-label');
+
+    btnSoundToggle.addEventListener('click', () => {
+      soundFX.enabled = !soundFX.enabled;
+      if (soundFX.enabled) {
+        soundFX.init();
+        soundFX.playClink();
+        btnSoundToggle.classList.add('active');
+        soundIcon.textContent = '🔊';
+        soundLabel.textContent = 'AUDIO: ON';
+        showToast('Military sound effects active.');
+      } else {
+        btnSoundToggle.classList.remove('active');
+        soundIcon.textContent = '🔇';
+        soundLabel.textContent = 'AUDIO: MUTED';
+        showToast('Sound muted.');
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       15. RESET / RE-ENLIST ALL DATA
+       -------------------------------------------------------------------------- */
+    document.getElementById('btn-reset-data').addEventListener('click', () => {
+      if (confirm('TACTICAL RESET: Re-initialize all casualty records, reset your enlistment, and return to default battalion status?')) {
+        Storage.clear();
+        casualtiesList = [...DEFAULT_CASUALTIES];
+        userSoldier = null;
+        salutedIds = [];
+        currentSimDay = 5;
+
+        // Reset pill UI
+        document.querySelectorAll('.sim-pill').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-day') === '5');
+        });
+
+        soundFX.playClink();
+        renderUserDogTag();
+        updateSitRep();
+        renderCasualtyPlaques();
+        renderCasualtyChart();
+        renderLeaderboard();
+        showToast('Battalion records restored to initial state.');
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       16. MOBILE DOCK NAVIGATION
+       -------------------------------------------------------------------------- */
+    document.getElementById('dock-btn-enlist').addEventListener('click', () => {
+      document.getElementById('enlist').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('dock-btn-wall').addEventListener('click', () => {
+      document.getElementById('wall').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('dock-btn-honor').addEventListener('click', () => {
+      document.getElementById('honor').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Close modals on outside click
+    window.addEventListener('click', (e) => {
+      if (e.target === casualtyModal) closeCasualtyModal();
+      if (e.target === survivalModal) survivalModal.classList.remove('active');
+    });
+
+    // Utility
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, 
+        tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag)
+      );
+    }
+
+    /* --------------------------------------------------------------------------
+       17. INITIALIZATION ON PAGE LOAD
+       -------------------------------------------------------------------------- */
+    function init() {
+      // Set active sim pill according to stored or default day
+      document.querySelectorAll('.sim-pill').forEach(p => {
+        p.classList.toggle('active', parseInt(p.getAttribute('data-day'), 10) === currentSimDay);
+      });
+
+      renderUserDogTag();
+      updateSitRep();
+      renderCasualtyPlaques();
+      renderCasualtyChart();
+      renderLeaderboard();
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
