@@ -12,8 +12,8 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, and **Supabase (Postg
   - Soldier registration with email and a public callsign. Real names and emails are never displayed publicly.
   - Role-based authorization: `soldier` and `admin`. Admin roles are granted strictly inside the database.
 - **Server-Side Phase Enforcement (PostgreSQL Triggers & RLS)**:
-  - **Phase 1: Pre-Enlistment**: Landing page with live countdown to October 31. Registration is open; enlistment is locked.
-  - **Phase 2: Enlistment Day (October 31)**: One-tap enlistment active only on October 31 when the admin switch is ON. Generates atomic sequential service numbers (`NNN-0001`, `NNN-0002`, ...). Enlistment closes automatically at midnight; late enlistments via UI or direct API calls are rejected by database triggers.
+  - **Phase 1: Pre-Enlistment**: Landing page with live countdown to October 1. Registration is open; enlistment is locked.
+  - **Phase 2: Enlistment Window (October 1 – October 31)**: One-tap enlistment active during the October window when the admin switch is ON. Generates atomic sequential service numbers (`NNN-0001`, `NNN-0002`, ...). Enlistment closes automatically after October 31; late enlistments via UI or direct API calls are rejected by database triggers.
   - **Phase 3: Active Challenge (Nov 1 to Nov 30)**: Enlistment remains locked. Enlisted troops can report a casualty with reason, day fallen, and field notes.
   - **Phase 4: Final Roll**: Read-only memorial mode. Showcases Survivors (Medal of Honor), The Fallen with their highest reached tiers, and final stats.
 - **Strict Data Integrity (Zero Seeded/Fake Data)**:
@@ -27,7 +27,7 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, and **Supabase (Postg
   - Falling-flag animation banner and Web Audio API Taps sound effect on casualty declaration.
 - **Command Admin Panel**:
   - Master Enlistment ON/OFF switch.
-  - Enlistment date, challenge end date, and timezone configuration.
+  - Enlistment start/end dates (default Oct 1 – Oct 31), challenge end date (default Nov 30), and timezone configuration.
   - Enlistee registry and casualty content moderation.
   - User reports queue for flagged posts.
   - Lifecycle buttons: "Publish Final Roll" and "Close Challenge Early".
@@ -64,5 +64,3 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, and **Supabase (Postg
 
 ## Tone & Philosophy
 > *"Self-improvement is a personal journey. This site is for entertainment."*
-
-"# NNN" 
