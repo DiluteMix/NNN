@@ -27,7 +27,7 @@ class SoundManager {
       localStorage.setItem('NNN_AUDIO_ENABLED', String(this.enabled));
     }
     if (this.enabled) {
-      this.playClink();
+      this.playConfirmBeep();
     }
     return this.enabled;
   }
@@ -64,7 +64,7 @@ class SoundManager {
       { f: 392.00, d: 0.18, t: 0.28 }, // G4
       { f: 523.25, d: 0.45, t: 0.46 }  // C5
     ];
-    notes.forEach(n => this.playTone(n.f, 'triangle', n.t, n.d, 0.16));
+    notes.forEach(n => this.playTone(n.f, 'triangle', n.t, n.d, 0.38));
   }
 
   // Taps solemn 4-note cadence (Casualty report / salute)
@@ -75,19 +75,25 @@ class SoundManager {
       { f: 523.25, d: 0.6,  t: 0.78 }, // C5
       { f: 392.00, d: 0.8,  t: 1.4 }   // G4
     ];
-    notes.forEach(n => this.playTone(n.f, 'sine', n.t, n.d, 0.12));
+    notes.forEach(n => this.playTone(n.f, 'sine', n.t, n.d, 0.34));
+  }
+
+  // Clear radio confirmation beep when toggling audio ON
+  public playConfirmBeep() {
+    this.playTone(880, 'triangle', 0, 0.09, 0.32);
+    this.playTone(1174.66, 'triangle', 0.1, 0.16, 0.35);
   }
 
   // Dog tag metal clink
   public playClink() {
-    this.playTone(1800, 'square', 0, 0.04, 0.04);
-    this.playTone(3200, 'sine', 0.02, 0.08, 0.06);
+    this.playTone(1800, 'square', 0, 0.04, 0.16);
+    this.playTone(3200, 'sine', 0.02, 0.08, 0.22);
   }
 
   // Quick salute chirp [F]
   public playSalute() {
-    this.playTone(523.25, 'triangle', 0, 0.1, 0.1);
-    this.playTone(659.25, 'triangle', 0.08, 0.18, 0.12);
+    this.playTone(523.25, 'triangle', 0, 0.1, 0.32);
+    this.playTone(659.25, 'triangle', 0.08, 0.18, 0.36);
   }
 }
 
