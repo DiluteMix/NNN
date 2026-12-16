@@ -10,7 +10,8 @@ export type CasualtyReason =
 export interface CampaignConfig {
   id: number;
   enlistment_open: boolean;
-  enlistment_date: string; // YYYY-MM-DD
+  enlistment_start_date?: string; // YYYY-MM-DD (Default: Oct 1)
+  enlistment_date: string; // YYYY-MM-DD (Enlistment End Date, Default: Oct 31)
   challenge_end_date: string; // YYYY-MM-DD
   timezone: string;
   challenge_closed: boolean;

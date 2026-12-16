@@ -43,6 +43,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
 
   // Form states for config
   const [enlistmentOpen, setEnlistmentOpen] = useState<boolean>(config?.enlistment_open ?? false);
+  const [enlistmentStartDate, setEnlistmentStartDate] = useState<string>(config?.enlistment_start_date ?? '2026-10-01');
   const [enlistmentDate, setEnlistmentDate] = useState<string>(config?.enlistment_date ?? '2026-10-31');
   const [challengeEndDate, setChallengeEndDate] = useState<string>(config?.challenge_end_date ?? '2026-11-30');
   const [timezone, setTimezone] = useState<string>(config?.timezone ?? 'UTC');
@@ -50,6 +51,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
   useEffect(() => {
     if (config) {
       setEnlistmentOpen(config.enlistment_open);
+      setEnlistmentStartDate(config.enlistment_start_date ?? '2026-10-01');
       setEnlistmentDate(config.enlistment_date);
       setChallengeEndDate(config.challenge_end_date);
       setTimezone(config.timezone);
@@ -71,6 +73,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
 
     const { error } = await updateConfig({
       enlistment_open: enlistmentOpen,
+      enlistment_start_date: enlistmentStartDate,
       enlistment_date: enlistmentDate,
       challenge_end_date: challengeEndDate,
       timezone: timezone,
@@ -98,6 +101,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
       challenge_closed: false,
       final_roll_published: false,
       enlistment_open: false,
+      enlistment_start_date: '2026-10-01',
       enlistment_date: '2026-10-31',
       challenge_end_date: '2026-11-30',
       timezone: 'UTC',
@@ -111,9 +115,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
       challenge_closed: false,
       final_roll_published: false,
       enlistment_open: true,
+      enlistment_start_date: today,
       enlistment_date: today,
     });
     setEnlistmentOpen(true);
+    setEnlistmentStartDate(today);
     setEnlistmentDate(today);
     setNotice(`Enlistment gates are now OPEN for today (${today})! Soldiers can enlist now.`);
   };
@@ -121,6 +127,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
   const handleResetDefaults = async () => {
     await updateConfig({
       enlistment_open: false,
+      enlistment_start_date: '2026-10-01',
       enlistment_date: '2026-10-31',
       challenge_end_date: '2026-11-30',
       timezone: 'UTC',
@@ -128,6 +135,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
       final_roll_published: false,
     });
     setEnlistmentOpen(false);
+    setEnlistmentStartDate('2026-10-01');
     setEnlistmentDate('2026-10-31');
     setChallengeEndDate('2026-11-30');
     setTimezone('UTC');
@@ -324,10 +332,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
                   Server-Enforced Timing & Timezone
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div>
                     <label className="block text-text-main font-bold mb-1">
-                      Enlistment Date (Default: Oct 31)
+                      Enlistment Start (Oct 1)
+                    </label>
+                    <input
+                      type="date"
+                      value={enlistmentStartDate}
+                      onChange={(e) => setEnlistmentStartDate(e.target.value)}
+                      className="w-full bg-bg-surface border border-military-metal rounded px-3 py-2 text-white"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-text-main font-bold mb-1">
+                      Enlistment End (Oct 31)
                     </label>
                     <input
                       type="date"

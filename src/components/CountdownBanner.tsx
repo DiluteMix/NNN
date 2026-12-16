@@ -15,8 +15,9 @@ export const CountdownBanner: React.FC = () => {
     if (phase !== 'PRE_ENLISTMENT' || !config) return;
 
     const calculateTimeLeft = () => {
-      // Calculate target time for October 31 00:00:00 in config timezone
-      const targetStr = `${config.enlistment_date}T00:00:00`;
+      // Calculate target time for enlistment start (October 1 00:00:00) in config timezone
+      const startEnlistDate = config.enlistment_start_date || '2026-10-01';
+      const targetStr = `${startEnlistDate}T00:00:00`;
       const targetDate = new Date(targetStr).getTime();
       const now = new Date().getTime();
       const difference = targetDate - now;
@@ -51,7 +52,7 @@ export const CountdownBanner: React.FC = () => {
                 Phase 1: Pre-Enlistment Deployment
               </div>
               <div className="text-xs text-text-muted">
-                Registration is open. Enlisting is locked until October 31 (Server Time: {config?.timezone}).
+                Registration is open. Enlisting opens October 1–31 (Server Time: {config?.timezone}).
               </div>
             </div>
           </div>
@@ -98,12 +99,12 @@ export const CountdownBanner: React.FC = () => {
           )}
           <div>
             <div className="font-heading font-bold text-sm tracking-wider uppercase text-white">
-              {config?.enlistment_open ? 'Enlistment Gates Are Open!' : 'October 31 Enlistment Day — Awaiting Command Switch'}
+              {config?.enlistment_open ? 'Enlistment Gates Are Open!' : 'October Enlistment Window — Awaiting Command Switch'}
             </div>
             <div className="text-xs">
               {config?.enlistment_open
-                ? 'Troops are enlisting today only. Tap "Enlist" below to mint your sequential service number before midnight!'
-                : 'Enlistment day has arrived, but the admin switch is currently OFF. Please wait for the commander to open the gates.'}
+                ? 'Enlistment is open October 1–31! Tap "Enlist" below to mint your sequential service number before November 1!'
+                : 'The October enlistment window has arrived, but the admin switch is currently OFF. Please wait for the commander to open the gates.'}
             </div>
           </div>
         </div>

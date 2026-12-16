@@ -11,6 +11,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE TABLE IF NOT EXISTS public.campaign_config (
     id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
     enlistment_open BOOLEAN NOT NULL DEFAULT false,
+    enlistment_start_date DATE NOT NULL DEFAULT '2026-10-01',
     enlistment_date DATE NOT NULL DEFAULT '2026-10-31',
     challenge_end_date DATE NOT NULL DEFAULT '2026-11-30',
     timezone TEXT NOT NULL DEFAULT 'UTC',
@@ -20,8 +21,8 @@ CREATE TABLE IF NOT EXISTS public.campaign_config (
 );
 
 -- Seed initial config singleton row
-INSERT INTO public.campaign_config (id, enlistment_open, enlistment_date, challenge_end_date, timezone, challenge_closed, final_roll_published)
-VALUES (1, false, '2026-10-31', '2026-11-30', 'UTC', false, false)
+INSERT INTO public.campaign_config (id, enlistment_open, enlistment_start_date, enlistment_date, challenge_end_date, timezone, challenge_closed, final_roll_published)
+VALUES (1, false, '2026-10-01', '2026-10-31', '2026-11-30', 'UTC', false, false)
 ON CONFLICT (id) DO NOTHING;
 
 -- 3. PROFILES TABLE (PUBLIC CALLSIGNS — REAL NAMES / EMAILS NEVER EXPOSED)
@@ -118,11 +119,11 @@ BEGIN
         RAISE EXCEPTION 'Enlistment denied: Gates are currently closed. Awaiting Commander authorization.';
     END IF;
 
-    -- Check server-side date according to configured timezone
+    -- Check server-side date window (Oct 1 to Oct 31 by default) according to configured timezone
     current_campaign_date := (now() AT TIME ZONE cfg.timezone)::date;
-    IF current_campaign_date <> cfg.enlistment_date THEN
-        RAISE EXCEPTION 'Enlistment denied: Enlistment is strictly permitted on % (Current campaign date: %, Timezone: %).',
-            cfg.enlistment_date, current_campaign_date, cfg.timezone;
+    IF current_campaign_date < cfg.enlistment_start_date OR current_campaign_date > cfg.enlistment_date THEN
+        RAISE EXCEPTION 'Enlistment denied: Enlistment is strictly permitted from % to % (Current campaign date: %, Timezone: %).',
+            cfg.enlistment_start_date, cfg.enlistment_date, current_campaign_date, cfg.timezone;
     END IF;
 
     -- Assign atomic sequential service number

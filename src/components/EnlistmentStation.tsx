@@ -76,8 +76,8 @@ export const EnlistmentStation: React.FC<EnlistmentStationProps> = ({
             : phase === 'CHALLENGE_ACTIVE'
             ? 'GATES LOCKED'
             : phase === 'ENLISTMENT_DAY'
-            ? 'OCTOBER 31 (ACTIVE)'
-            : 'OCTOBER 31 ONLY'}
+            ? 'OCTOBER 1–31 (ACTIVE)'
+            : 'OCTOBER 1–31 ONLY'}
         </span>
       </div>
 
@@ -120,7 +120,7 @@ export const EnlistmentStation: React.FC<EnlistmentStationProps> = ({
 
               <p className="text-xs text-text-muted leading-relaxed">
                 Recruit <strong className="text-white">{profile?.callsign}</strong>, the November challenge has concluded and the site is in read-only memorial mode.
-                Because you did not enlist on October 31, your record is uncommissioned for this campaign cycle.
+                Because you did not enlist during October (Oct 1–31), your record is uncommissioned for this campaign cycle.
               </p>
 
               <div className="p-3 bg-bg-surface border border-military-border rounded text-xs text-text-dim flex items-center gap-2">
@@ -234,7 +234,7 @@ export const EnlistmentStation: React.FC<EnlistmentStationProps> = ({
                   <Lock className="w-4 h-4 text-gold-accent shrink-0" />
                   <span>
                     {phase === 'PRE_ENLISTMENT'
-                      ? 'Enlistment opens October 31. Registration is open now so you can be ready!'
+                      ? 'Enlistment is open October 1–31. Registration is open now so you can be ready!'
                       : phase === 'FINAL_ROLL'
                       ? 'The campaign has concluded. Enlistment is sealed for this season.'
                       : 'Enlistment window has closed. The November campaign is in progress.'}
@@ -251,7 +251,7 @@ export const EnlistmentStation: React.FC<EnlistmentStationProps> = ({
                 {loading
                   ? 'Minting Sequential Service Number...'
                   : isEnlistmentActive
-                  ? 'Enlist Now (October 31 Only)'
+                  ? 'Enlist Now (October 1–31)'
                   : phase === 'FINAL_ROLL'
                   ? 'Campaign Concluded (Enlistment Closed)'
                   : 'Enlistment Locked by Server Rules'}

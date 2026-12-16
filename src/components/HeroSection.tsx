@@ -34,7 +34,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCasualtyModal, o
 
       <p className="max-w-2xl mx-auto text-sm sm:text-base text-text-muted leading-relaxed mb-8">
         Welcome to the official command headquarters for the community endurance gauntlet.
-        Enlist on October 31, withstand the digital temptations through November, and earn your place
+        Enlist between October 1 and October 31, withstand the digital temptations through November, and earn your place
         on the Roll of Honor.
       </p>
 
@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCasualtyModal, o
               href="#enlist"
               className="py-3 px-7 bg-gradient-to-r from-gold-bright to-gold-accent text-black font-heading font-bold text-sm tracking-wider uppercase rounded shadow-gold hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 animate-pulse"
             >
-              <span>🪖</span> Enlist Now (Oct 31 Only)
+              <span>🪖</span> Enlist Now (Oct 1–31)
             </a>
             <a
               href="#sitrep"

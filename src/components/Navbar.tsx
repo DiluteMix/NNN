@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         };
       case 'ENLISTMENT_DAY':
         return {
-          label: config?.enlistment_open ? 'ENLISTMENT DAY // ACTIVE' : 'ENLISTMENT DAY // GATES CLOSED',
+          label: config?.enlistment_open ? 'ENLISTMENT // ACTIVE' : 'ENLISTMENT // GATES CLOSED',
           color: config?.enlistment_open ? 'bg-green-950/60 text-green-400 border-green-500 animate-pulse' : 'bg-hazard-yellow/20 text-hazard-yellow border-hazard-yellow',
         };
       case 'CHALLENGE_ACTIVE':

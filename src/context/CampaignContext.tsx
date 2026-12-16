@@ -38,6 +38,7 @@ interface CampaignContextType {
 const defaultConfig: CampaignConfig = {
   id: 1,
   enlistment_open: false,
+  enlistment_start_date: '2026-10-01',
   enlistment_date: '2026-10-31',
   challenge_end_date: '2026-11-30',
   timezone: 'UTC',
@@ -76,9 +77,11 @@ export const CampaignProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const d = String(nowInTz.getDate()).padStart(2, '0');
     const todayStr = `${y}-${m}-${d}`;
 
-    if (todayStr < config.enlistment_date) {
+    const startEnlistDate = config.enlistment_start_date || '2026-10-01';
+
+    if (todayStr < startEnlistDate) {
       return 'PRE_ENLISTMENT';
-    } else if (todayStr === config.enlistment_date) {
+    } else if (todayStr >= startEnlistDate && todayStr <= config.enlistment_date) {
       return config.enlistment_open ? 'ENLISTMENT_DAY' : 'PRE_ENLISTMENT';
     } else if (todayStr > config.enlistment_date && todayStr <= config.challenge_end_date) {
       return 'CHALLENGE_ACTIVE';
